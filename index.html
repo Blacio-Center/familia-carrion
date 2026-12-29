@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Año Nuevo 2027 - Familia Carrión Astudillo!</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: radial-gradient(circle at top, #1b2735 0%, #090a0f 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #eee, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 40px 70px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 90px 40px, #d4af37, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 160px 120px, #fff, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 200px 200px;
+            opacity: 0.45;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            border-radius: 20px;
+            padding: 38px 28px;
+            max-width: 560px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.65);
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            color: #f3d06b;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        p {
+            font-size: 1rem;
+            line-height: 1.65;
+            color: #e6e6e6;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #d4af37;
+            background: rgba(0, 0, 0, 0.45);
+            color: #fff;
+            font-size: 1.1rem;
+            text-align: center;
+            margin-bottom: 20px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input[type="text"]:focus {
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+        }
+
+        button {
+            background: linear-gradient(45deg, #d4af37, #f3d06b);
+            color: #090a0f;
+            border: none;
+            padding: 14px 28px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 5px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.5);
+        }
+
+        #postal, #selectorDuplicado {
+            display: none;
+            animation: aparecer 0.7s ease-out forwards;
+        }
+
+        .borde-dorado {
+            border: 2px double #d4af37;
+            border-radius: 15px;
+            padding: 30px 22px;
+            background: linear-gradient(145deg, rgba(20,25,35,0.93), rgba(10,12,18,0.97));
+        }
+
+        .rama-badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: #f3d06b;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .subtitulo-postal {
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            font-size: 0.85rem;
+            color: #d4af37;
+            margin-bottom: 5px;
+        }
+
+        .nombre-destacado {
+            font-family: 'Cinzel', serif;
+            font-size: 2.1rem;
+            color: #f3d06b;
+            margin: 10px 0 8px 0;
+            text-shadow: 0 0 10px rgba(243, 208, 107, 0.3);
+            word-wrap: break-word;
+        }
+
+        .ubicacion-tag {
+            font-size: 0.85rem;
+            color: #a8b2c1;
+            margin-bottom: 18px;
+        }
+
+        .firma {
+            margin-top: 25px;
+            font-style: italic;
+            color: #d4af37;
+            font-size: 0.92rem;
+        }
+
+        .btn-volver {
+            margin-top: 22px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #ccc;
+            padding: 8px 16px;
+            font-size: 0.8rem;
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: scale(0.92); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars"></div>
+    <canvas id="fuegosCanvas" style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:999;"></canvas>
+
+    <!-- Pantalla 1: Buscador -->
+    <div class="container" id="formulario">
+        <h1>✨Familia✨      Carrión Astudillo</h1>
+        <p><strong>"De Palosolo para el mundo 🌍"</strong><br>Escribe tu nombre para descubrir tu postal de Año Nuevo.</p>
+        <input type="text" id="nombreInput" placeholder="Ej: Juan, Marcia, Elva, Carla..." autocomplete="off">
+        <br>
+        <button onclick="buscarFamiliar()">Abrir mi postal</button>
+    </div>
+
+    <!-- Pantalla intermedia por si hay nombres repetidos -->
+    <div class="container" id="selectorDuplicado">
+        <h1>✨ ¡Tenemos dos en la familia! ✨</h1>
+        <p>Elige cuál de los dos eres para abrir tu postal exacta:</p>
+        <div id="botonesDuplicados"></div>
+        <button class="btn-volver" onclick="reiniciar()">Volver atrás</button>
+    </div>
+
+    <!-- Pantalla 2: Postal personalizada -->
+    <div class="container" id="postal">
+        <div class="borde-dorado">
+            <div class="rama-badge" id="ramaPostal">Familia Carrión Astudillo</div>
+            <div class="subtitulo-postal" id="encabezadoPostal">¡Feliz 2027!</div>
+            <div class="nombre-destacado" id="nombreMostrado"></div>
+            <div class="ubicacion-tag" id="ubicacionMostrada"></div>
+            <p id="mensajeMotivador"></p>
+            <div class="firma">Unidos sin importar la distancia ❤️</div>
+        </div>
+        <button class="btn-volver" onclick="reiniciar()">Buscar otro familiar</button>
+    </div>
+
+    <script>
+        const familiaDB = {
+            // ================= FAMILIA CARRIÓN ASTUDILLO =================
+            "abraham": {
+                rama: "Familia Carrión Astudillo",
+                titulo: "🕊️ Siempre en nuestra memoria 🕊️",
+                nombreDisplay: "Abraham Carrión",
+                ubicacion: "📍 Palosolo - Ecuador (En el cielo)",
+                texto: "Querido Abraham, aunque ya no estés entre nosotros, la semilla de amor, trabajo y unión que plantaste junto a nuestra querida <strong>Elva</strong> sigue viva en tus 6 hijos, nietos, bisnietos y tataranietos repartidos por el mundo. Al recibir este <strong>2027</strong> brindamos mirando al cielo con gratitud eterna. ✨🤍",
+                esHomenaje: true
+            },
+            "elva": {
+                rama: "Familia Carrión Astudillo",
+                titulo: "👑 Nuestra Matriarca 👑",
+                nombreDisplay: "Elva Astudillo",
+                ubicacion: "📍 Palosolo - Ecuador",
+                texto: "Querida Elva, eres el corazón que late en Palosolo y mantiene unida a toda nuestra descendencia, desde Ecuador hasta España, Argentina y Brasil. Ver florecer a tus 6 hijos, nietos, bisnietos y tataranietos es el mayor reflejo de tu amor y el legado de <strong>Abraham</strong>. Que este <strong>2027</strong> te regale salud, paz y el abrazo inmenso de todos los que te amamos. ¡Feliz Año Nuevo! 🥂✨",
+                esHomenaje: false
+            },
+
+            // ================= FAMILIA VALLE CARRIÓN =================
+            "maria": {
+                rama: "Familia Valle Carrión",
+                titulo: "✨ ¡Feliz 2027! ✨",
+                nombreDisplay: "María Carrión",
+                ubicacion: "📍 Machala - Ecuador",
+                texto: "Querida María, como la primera hija de <strong>Abraham y Elva</strong> siempre has sido ejemplo de fortaleza y cariño. Qué orgullo ver la hermosa familia que has formado con tus hijos <strong>Marcia, César y Yoselin</strong>, tus nietos <strong>Melani, Carla, Eli, Katerine y Liam</strong>, y tu bisnieto <strong>Ander</strong>. Que este <strong>2027</strong> te llene de salud y alegrías en Machala. ¡Feliz Año! 🥂💛",
+                esHomenaje: false
+            },
+            "marcia": {
+                rama: "Familia Valle Carrión",
+                titulo: "✨ ¡Feliz 2027! ✨",
+                nombreDisplay: "Marcia Valle",
+                ubicacion: "📍 Machala - Ecuador",
+                texto: "Querida Marcia, hija de nuestra querida <strong>María</strong> y madre ejemplar de <strong>Melani, Carla y Eli</strong>. Que este <strong>2027</strong> bendiga tu hogar en Machala junto a Cesar y Yoselin con salud, abundancia y momentos inolvidables viendo crecer y triunfar a tus tres hijas. ¡A por un año maravilloso! 🥂💖",
+                esHomenaje: false
+            },
+            "melani": {
+                rama: "Familia Valle Carrión",
+                titulo: "✨ ¡Feliz 2027! ✨",
+                nombreDisplay: "Melani Rueda",
+                ubicacion: "📍 Machala - Ecuador",
+                texto: "Querida Melani, orgullo de tu mamá <strong>Marcia</strong>, de tu abuela <strong>María</strong> y de tus hermanas <strong>Carla y Eli</strong>. Que este <strong>2027</strong> sea un año lleno de sueños cumplidos, aprendizajes y mucha alegría en Machala. ¡Brilla con toda tu fuerza este nuevo año! ✨🌟",
+                esHomenaje: false
+            },
+            "carla": {
+                rama: "Familia Valle Carrión",
+                titulo: "✨ ¡Feliz 2027! ✨",
+                nombreDisplay: "Carla Rueda",
+                ubicacion: "📍 Machala - Ecuador",
+                texto: "Querida Carla, qué alegría celebrar otro año nuevo contigo junto a tu mamá <strong>Marcia</strong>, tu abuela <strong>María</strong> y tus hermanas <strong>Melani y Eli</strong>. Que el <strong>2027</strong> te traiga metas alcanzadas, sonrisas diarias y momentos mágicos en Machala. ¡Feliz Año Nuevo! 🥂💫",
+                esHomenaje: false
+            },
+            "eli": {
+                rama: "Familia Valle Carrión",
+                titulo: "✨ ¡Feliz 2027! ✨",
+                nombreDisplay: "Eli Rueda",
+                ubicacion: "📍 Machala - Ecuador",
+                texto: "Querida Eli, llenas de luz la vida de tu mamá <strong>Marcia</strong>, de tus hermanas <strong>Melani y Carla</strong> y de tu abuela <strong>María</strong>. Que este <strong>2027</strong> sea una aventura increíble llena de juegos, estudios, salud y mucha felicidad en Machala. ¡Feliz 2027! 🎉✨",
+                esHomenaje: false
+            },
+            "cesar": {
+                rama: "Familia Valle Carrión",
+                titulo: "✨ ¡Feliz 2027! ✨",
+                nombreDisplay: "César Valle",
+                ubicacion: "📍 Machala - Ecuador",
+                texto: "Querido César, hijo de nuestra querida <strong>María</strong> y padre orgulloso de <strong>Katerine y Liam</strong> (y ya todo un abuelo joven gracias a <strong>Ander</strong>). Que este <strong>2027</strong> te traiga prosperidad, salud y grandes momentos en Machala junto a los tuyos. ¡A por todas! 🥂🚀",
+                esHomenaje: false
+            },
+            "katerine": {
+                rama: "Familia Valle Carrión",
+                titulo: "✨ ¡Feliz 2027! ✨",
+                nombreDisplay: "Katerine Valle",
+                ubicacion: "📍 Barcelona - España",
+                texto: "Querida Katerine, aunque estés lejos en Barcelona, el cariño de tu papá <strong>César</strong>, de tu abuela <strong>María</strong> y de tu hermano <strong>Liam</strong> cruza el océano para abrazarte a ti y a tu pequeño <strong>Ander</strong>. Que este <strong>2027</strong> les regale salud, éxitos y mucha felicidad. ¡Feliz Año Nuevo! 🥂🌟",
+                esHomenaje: false
+            },
+            "liam": {
+                rama: "Familia Valle Carrión",
+                titulo: "✨ ¡Feliz 2027! ✨",
+                nombreDisplay: "Liam Valle",
+                ubicacion: "📍 Machala - Ecuador",
+                texto: "Querido Liam, alegría de tu papá <strong>César</strong>, de tu abuela <strong>María</strong> y de tu hermana <strong>Katerine</strong>. Que este <strong>2027</strong> venga cargado de energía, nuevas metas, salud y muchas razones para celebrar en Machala. ¡Vamos con todo este año! 🚀🌟",
+                esHomenaje: false
+            },
+            "ander": {
+                rama: "Familia Valle Carrión",
+                titulo: "✨ ¡Feliz 2027! ✨",
+                nombreDisplay: "Ander",
+                ubicacion: "📍 Barcelona - España",
+                texto: "Pequeño Ander, eres el orgullo de tu mamá <strong>Katerine</strong>, la alegría de tu abuelo <strong>César</strong> y el tesoro de tu bisabuela <strong>María</strong> y tu tatarabuela <strong>Elva</strong>. Que este <strong>2027</strong> en Barcelona esté lleno de salud, juegos y muchísimo amor. 🌟🧸",
+                esHomenaje: false
+            },
+            "yoselin": {
+                rama: "Familia Valle Carrión",
+                titulo: "✨ ¡Feliz 2027! ✨",
+                nombreDisplay: "Yoselin Valle",
+                ubicacion: "📍 Loja - Ecuador",
+                texto: "Querida Yoselin, orgullo de tu mamá <strong>María</strong> y de tus hermanos <strong>Marcia y César</strong>. Desde la hermosa ciudad de Loja, te deseamos un <strong>2027</strong> lleno de proyectos cumplidos, salud, nuevas oportunidades y mucha felicidad. ¡Brindemos por tus sueños! 🥂✨",
+                esHomenaje: false
+            },
+
+            // ================= FAMILIA CARRIÓN QUESADA =================
+            "william": {
+                rama: "Familia Carrión",
+                titulo: "✨ ¡Feliz 2027! ✨",
+                nombreDisplay: "William Carrión",
+                ubicacion: "📍 Palosolo - Ecuador",
+                texto: "Querido William, segundo hijo de <strong>Abraham y Elva</strong>. Toda la familia te agradece de corazón por estar ahí cuidando, protegiendo y acompañando cada día a nuestra querida <strong>Elva</strong>. Qué bendición ver además la hermosa familia que has formado con tus hijos <strong>Yuli y Adrián</strong> y tus nietos <strong>Sebastián, Santiago</strong> y el nuevo nieto que viene en camino. ¡Que este <strong>2027</strong> te devuelva multiplicado todo ese amor con mucha salud y alegría! 🥂🌟",
+                esHomenaje: false
+            },
+            "yuli": {
+                rama: "Familia Carrión",
+                titulo: "✨ ¡Feliz 2027! ✨",
+                nombreDisplay: "Yuli Carrión",
+                ubicacion: "📍 Piñas - Ecuador",
+                texto: "Querida Yuli, hija de nuestro querido <strong>William</strong> y madre dedicada de <strong>Sebastián, Santiago</strong> y esa nueva vida que ya viene en camino. Este <strong>2027</strong> será doblemente especial en Piñas recibiendo a tu tercer bebé. ¡Te deseamos un año lleno de salud, paz y bendiciones! 🥂👶💖",
+                esHomenaje: false
+            },
+            "adrian": {
+                rama: "Familia Carrión",
+                titulo: "✨ ¡Feliz 2027! ✨",
+                nombreDisplay: "Adrián Carrión",
+                ubicacion: "📍 Cartagena - España",
+                texto: "Querido Adrián, desde Cartagena hasta Palosolo y Piñas siempre estás en el corazón de tu papá <strong>William</strong> y de tu hermana <strong>Yuli</strong>. Que este <strong>2027</strong> en España te traiga grandes logros, estabilidad, salud y motivos para celebrar cada día. ¡A por todas! 🥂🔥",
+                esHomenaje: false
+            },
+            "sebastian": {
+                rama: "Familia Carrión",
+                titulo: "✨ ¡Feliz 2027! ✨",
+                nombreDisplay: "Sebastián Loayza",
+                ubicacion: "📍 Buenos Aires - Argentina",
+                texto: "Querido Sebastián, llevando el orgullo de tu mamá <strong>Yuli</strong> y de tu abuelo <strong>William</strong> hasta Buenos Aires. Que este <strong>2027</strong> sea un año de metas conquistadas, nuevos horizontes y mucha alegría esperando la llegada de tu nuevo hermanito/a. ¡Feliz Año Nuevo! 🥂🎉",
+                esHomenaje: false
+            },
+            "santiago Loayza": {
+                rama: "Familia Carrión",
+                titulo: "✨ ¡Feliz 2027! ✨",
+                nombreDisplay: "Santiago Loayza",
+                ubicacion: "📍 Piñas - Ecuador",
+                texto: "Querido Santiago, alegría de tu mamá <strong>Yuli</strong>, de tu abuelo <strong>William</strong> y de tu hermano <strong>Sebastián</strong>. Este <strong>2027</strong> será inolvidable en Piñas convirtiéndote en hermano mayor con el bebé que viene en camino. ¡Que tengas un año lleno de salud, juegos y éxitos! 🌟🎉",
+                esHomenaje: false
+            },
+
+            // ================= FAMILIA BLACIO CARRIÓN =================
+            "rosa": {
+                rama: "Familia Blacio Carrión",
+                titulo: "🕊️ Siempre en nuestro corazón 🕊️",
+                nombreDisplay: "Rosa Carrión",
+                ubicacion: "📍 En el cielo, junto a Abraham",
+                texto: "Querida Rosa, tercera hija de <strong>Abraham y Elva</strong>, tu luz sigue iluminando cada paso de tus hijos <strong>Roberto, Juan y Ricky</strong> y de tus nietos <strong>Lena, Daniela, Gabriel y Martina</strong>. Al empezar este <strong>2027</strong> brindamos mirando al cielo agradecidos por tu amor eterno. Nunca te olvidamos. ✨🤍",
+                esHomenaje: true
+            },
+            "roberto": {
+                rama: "Familia Blacio Carrión",
+                titulo: "✨ ¡Feliz 2027! ✨",
+                nombreDisplay: "Roberto Blacio",
+                ubicacion: "📍 Madrid - España",
+                texto: "Querido Roberto, desde Madrid llevas contigo la fuerza y el amor infinito desde el cielo de tu mamá <strong>Rosa</strong>, la bendición de tu abuela <strong>Elva</strong>, el cariño de tus hermanos <strong>Juan y Ricky</strong> y de tus cuatro sobrinos <strong>Lena, Daniela, Gabriel y Martina</strong>. Que este <strong>2027</strong> te regale salud, prosperidad y caminos abiertos para cumplir cada meta que te propongas. ¡Un abrazo gigante! 🥂✨",
+                esHomenaje: false
+            },
+            "juan": {
+                rama: "Familia Blacio Carrión",
+                titulo: "✨ ¡Feliz 2027! ✨",
+                nombreDisplay: "Juan Blacio",
+                ubicacion: "📍 Tiwinza - Ecuador",
+                texto: "Querido Juan, al empezar este <strong>2027</strong> en Tiwinza queremos recordarte, el amor y los valores que tu mamá <strong>Rosa</strong> sembró en tu corazón, desde el cielo y el cariño de tu abuela <strong>Elva</strong>, brillan hoy en la hermosa familia que formas junto a <strong>Lena, Daniela y Gabriel</strong>. ¡Que este nuevo año les traiga salud, unión y muchas alegrías juntos! 🥂🌟",
+                esHomenaje: false
+            },
+            "lena": {
+                rama: "Familia Blacio Carrión",
+                titulo: "✨ ¡Feliz 2027! ✨",
+                nombreDisplay: "Lena Blacio",
+                ubicacion: "📍 Tiwinza - Ecuador",
+                texto: "Querida Lena, orgullo de tu papá <strong>Juan</strong>, luz de tu abuela <strong>Rosa</strong> desde el cielo y ejemplo para tus hermanos <strong>Daniela y Gabriel</strong>. Que este <strong>2027</strong> en Tiwinza esté lleno de sueños cumplidos, salud y momentos inolvidables. ¡A brillar este año! ✨💖",
+                esHomenaje: false
+            },
+            "daniela": {
+                rama: "Familia Blacio Carrión",
+                titulo: "✨ ¡Feliz 2027! ✨",
+                nombreDisplay: "Daniela Blacio",
+                ubicacion: "📍 Tiwinza - Ecuador",
+                texto: "Querida Daniela, alegría de tu papá <strong>Juan</strong> y de tus hermanos <strong>Lena y Gabriel</strong>, siempre protegida por el cariño de tu abuela <strong>Rosa</strong> desde el cielo. Que este <strong>2027</strong> te regale mil motivos para sonreír, aprender y ser muy feliz en Tiwinza. ¡Feliz Año Nuevo! 🥂🌟",
+                esHomenaje: false
+            },
+            "gabriel": {
+                rama: "Familia Blacio Carrión",
+                titulo: "✨ ¡Feliz 2027! ✨",
+                nombreDisplay: "Gabriel Blacio",
+                ubicacion: "📍 Tiwinza - Ecuador",
+                texto: "Querido Gabriel, campeón de tu papá <strong>Juan</strong> y de tus hermanas <strong>Lena y Daniela</strong>, con la bendición siempre presente de tu abuela <strong>Rosa</strong> desde el cielo. Que este <strong>2027</strong> en Tiwinza venga cargado de energía, salud y grandes aventuras. ¡A por todas! 🚀🎉",
+                esHomenaje: false
+            },
+            "ricky": {
+                rama: "Familia Blacio Carrión",
+                titulo: "✨ ¡Feliz 2027! ✨",
+                nombreDisplay: "Ricky Blacio",
+                ubicacion: "📍 Gualaquiza - Ecuador",
+                texto: "Querido Ricky, qué hermoso ver cómo sigues adelante en Gualaquiza junto a tu princesa <strong>Martina</strong>, llevando siempre el amor y la luz de tu mama <strong>Rosa</strong> desde el cielo. Que este <strong>2027</strong> sea un año de grandes logros, bienestar y felicidad para los dos. ¡Feliz Año! 🥂💛",
+                esHomenaje: false
+            },
+            "martina": {
+                rama: "Familia Blacio Carrión",
+                titulo: "✨ ¡Feliz 2027! ✨",
+                nombreDisplay: "Martina Blacio",
+                ubicacion: "📍 Gualaquiza - Ecuador",
+                texto: "Querida Martina, eres la mayor alegría de tu papá <strong>Ricky</strong> y la nieta consentida de tu abuela <strong>Rosa</strong> desde el cielo. Que este <strong>2027</strong> en Gualaquiza esté lleno de magia, salud, juegos y momentos felices. ¡Feliz Año Nuevo! 🌟🎀",
+                esHomenaje: false
+            },
+
+            // ================= FAMILIA HERRERA CARRIÓN =================
+            "lucy": {
+                rama: "Familia Herrera Carrión",
+                titulo: "✨ ¡Feliz 2027! ✨",
+                nombreDisplay: "Lucy Carrión",
+                ubicacion: "📍 Madrid - España",
+                texto: "Querida Lucy, cuarta hija de <strong>Abraham y Elva</strong>, celebrando este año en Madrid con una bendición inmensa: tu nueva nieta <strong>Clhoe</strong>, junto a tu hijo <strong>Anderson</strong> y llevando siempre en el corazón a <strong>Alexander</strong> en Brasil. ¡Que este <strong>2027</strong> te regale salud y dicha infinita! 🥂💫",
+                esHomenaje: false
+            },
+            "alexander": {
+                rama: "Familia Herrera Carrión",
+                titulo: "✨ ¡Feliz 2027! ✨",
+                nombreDisplay: "Alexander Herrera",
+                ubicacion: "📍 São Paulo - Brasil",
+                texto: "Querido Alexander, desde São Paulo hasta Madrid y Palosolo, el amor de tu mamá <strong>Lucy</strong>, de tu hermano <strong>Anderson</strong> y de tu nueva sobrina <strong>Clhoe</strong> siempre te acompaña. Que este <strong>2027</strong> en Brasil sea un año de grandes éxitos, salud y prosperidad. ¡Feliz Año Nuevo! 🥂🌟",
+                esHomenaje: false
+            },
+            "anderson": {
+                rama: "Familia Herrera Carrión",
+                titulo: "✨ ¡Feliz 2027! ✨",
+                nombreDisplay: "Anderson Herrera",
+                ubicacion: "📍 Madrid - España",
+                texto: "Querido Anderson, qué manera tan maravillosa de recibir el <strong>2027</strong> en Madrid estrenándote como papá de la pequeña <strong>Clhoe</strong>, rodeado del amor de tu mamá <strong>Lucy</strong> y el cariño de tu hermano <strong>Alexander</strong>. ¡Que este nuevo año bendiga tu hogar con salud y felicidad! 🥂👶✨",
+                esHomenaje: false
+            },
+            "clhoe": {
+                rama: "Familia Herrera Carrión",
+                titulo: "👶 ¡Bienvenida al 2027! 👶",
+                nombreDisplay: "Clhoe Herrera",
+                ubicacion: "📍 Madrid - España",
+                texto: "Pequeña Clhoe, con apenas unos días de nacida ya eres el regalo más hermoso de este fin de año para tu papá <strong>Anderson</strong>, tu abuela <strong>Lucy</strong>, tu tío <strong>Alexander</strong> y tu bisabuela <strong>Elva</strong>. Que tu primer año nuevo en Madrid esté lleno de salud, paz y todo el amor de esta gran familia. 🌟🍼💖",
+                esHomenaje: false
+            },
+            "chloe": {
+                rama: "Familia Herrera Carrión",
+                titulo: "👶 ¡Bienvenida al 2027! 👶",
+                nombreDisplay: "Clhoe Herrera",
+                ubicacion: "📍 Madrid - España",
+                texto: "Pequeña Clhoe, con apenas unos días de nacida ya eres el regalo más hermoso de este fin de año para tu papá <strong>Anderson</strong>, tu abuela <strong>Lucy</strong>, tu tío <strong>Alexander</strong> y tu bisabuela <strong>Elva</strong>. Que tu primer año nuevo en Madrid esté lleno de salud, paz y todo el amor de esta gran familia. 🌟🍼💖",
+                esHomenaje: false
+            },
+
+            // ================= FAMILIA CARRIÓN LLIVIGAÑAY =================
+            "jose": {
+                rama: "Familia Carrión",
+                titulo: "✨ ¡Feliz 2027! ✨",
+                nombreDisplay: "José Carrión",
+                ubicacion: "📍 Guadalajara - España",
+                texto: "Querido José, quinto hijo de <strong>Abraham y Elva</strong>, guiando a tu familia en Guadalajara junto a tus hijos <strong>Joel e Irene</strong>, y conectado siempre con el corazón hasta Piñas con tu hija <strong>Jenifer</strong> y tu nieta <strong>Iriel</strong>. ¡Que este <strong>2027</strong> te traiga salud, trabajo y muchas alegrías! 🥂🚀",
+                esHomenaje: false
+            },
+            "jenifer": {
+                rama: "Familia Carrión",
+                titulo: "✨ ¡Feliz 2027! ✨",
+                nombreDisplay: "Jenifer Carrión",
+                ubicacion: "📍 Piñas - Ecuador",
+                texto: "Querida Jenifer, desde Piñas hasta Guadalajara llega todo el orgullo de tu papá <strong>José</strong> y de tus hermanos <strong>Joel e Irene</strong> por la hermosa mamá que eres para <strong>Iriel</strong>. Que este <strong>2027</strong> les regale salud, prosperidad y momentos inolvidables juntas. ¡Feliz Año! 🥂💛",
+                esHomenaje: false
+            },
+            "iriel": {
+                rama: "Familia Carrión",
+                titulo: "✨ ¡Feliz 2027! ✨",
+                nombreDisplay: "Iriel",
+                ubicacion: "📍 Piñas - Ecuador",
+                texto: "Querida Iriel, tesoro de tu mamá <strong>Jenifer</strong>, alegría de tu abuelo <strong>José</strong> en España y consentida de tus tíos <strong>Joel e Irene</strong>. Que este <strong>2027</strong> en Piñas esté lleno de juegos, salud, sonrisas y mucho amor. ¡Feliz Año Nuevo! 🌟🎀",
+                esHomenaje: false
+            },
+            "joel": {
+                rama: "Familia Carrión",
+                titulo: "✨ ¡Feliz 2027! ✨",
+                nombreDisplay: "Joel Carrión",
+                ubicacion: "📍 Guadalajara - España",
+                texto: "Querido Joel, orgullo de tu papá <strong>José</strong> y de tus hermanas <strong>Irene y Jenifer</strong>. Que este <strong>2027</strong> en Guadalajara venga cargado de metas cumplidas, buena energía, salud y éxitos en todo lo que emprendas. ¡A conquistar este nuevo año! 🥂🔥",
+                esHomenaje: false
+            },
+            "irene": {
+                rama: "Familia Carrión",
+                titulo: "✨ ¡Feliz 2027! ✨",
+                nombreDisplay: "Irene Carrión",
+                ubicacion: "📍 Guadalajara - España",
+                texto: "Querida Irene, alegría de tu papá <strong>José</strong> en Guadalajara y de tus hermanos <strong>Joel y Jenifer</strong>. Que este <strong>2027</strong> sea un año luminoso lleno de sueños alcanzados, salud y motivos diarios para celebrar. ¡Feliz Año Nuevo! 🥂✨",
+                esHomenaje: false
+            },
+
+            // ================= FAMILIA TOGRA CARRIÓN =================
+            "rosa lia": {
+                rama: "Familia Togra Carrión",
+                titulo: "✨ ¡Feliz 2027! ✨",
+                nombreDisplay: "RosaLia Carrión",
+                ubicacion: "📍 Cuenca - Ecuador",
+                texto: "Querida RosaLia, sexta hija de <strong>Abraham y Elva</strong>, llevando con orgullo el nombre y la alegría de la familia en Cuenca junto a tus hijos <strong>Daniel y Santiago</strong>. Que este <strong>2027</strong> bendiga tu hogar con salud, paz y muchos éxitos compartidos. ¡Feliz Año Nuevo! 🥂🌟",
+                esHomenaje: false
+            },
+            "lia": {
+                rama: "Familia Togra Carrión",
+                titulo: "✨ ¡Feliz 2027! ✨",
+                nombreDisplay: "Rosa Lia Carrión",
+                ubicacion: "📍 Cuenca - Ecuador",
+                texto: "Querida RosaLia, sexta hija de <strong>Abraham y Elva</strong>, llevando con orgullo el nombre y la alegría de la familia en Cuenca junto a tus hijos <strong>Daniel y Santiago</strong>. Que este <strong>2027</strong> bendiga tu hogar con salud, paz y muchos éxitos compartidos. ¡Feliz Año Nuevo! 🥂🌟",
+                esHomenaje: false
+            },
+            "daniel": {
+                rama: "Familia Togra Carrión",
+                titulo: "✨ ¡Feliz 2027! ✨",
+                nombreDisplay: "Daniel Togra",
+                ubicacion: "📍 Cuenca - Ecuador",
+                texto: "Querido Daniel, orgullo de tu mamá <strong>Rosalia</strong> y compañero inseparable de tu hermano <strong>Santiago</strong>. Que este <strong>2027</strong> en Cuenca sea un año extraordinario lleno de proyectos cumplidos, salud y momentos inolvidables en familia. ¡A por todas! 🥂🚀",
+                esHomenaje: false
+            },
+            "santiago togra": {
+                rama: "Familia Togra Carrión",
+                titulo: "✨ ¡Feliz 2027! ✨",
+                nombreDisplay: "Santiago Togra",
+                ubicacion: "📍 Cuenca - Ecuador",
+                texto: "Querido Santiago, alegría de tu mamá <strong>Rosalia</strong> y de tu hermano <strong>Daniel</strong>. Te deseamos un <strong>2027</strong> en Cuenca repleto de buenas oportunidades, metas alcanzadas, salud y mucha felicidad junto a toda la familia Carrión. ¡Feliz Año Nuevo! 🥂✨",
+                esHomenaje: false
+            },
+
+            // ================= FAMILIA CARRIÓN (SOBRINOS DE ELVA) =================
+            "jefferson": {
+                rama: "Familia Carrión Sanchez",
+                titulo: "✨ ¡Feliz 2027! ✨",
+                nombreDisplay: "Jefferson Carrión",
+                ubicacion: "📍 Piñas - Ecuador",
+                texto: "Querido Jefferson, sobrino querido de <strong>Elva Astudillo</strong> y orgullo de toda la familia. Qué bendición verte disfrutar en Piñas junto a tus 2 hijos. Que este <strong>2027</strong> bendiga tu hogar con salud, abundancia y muchas alegrías compartidas. ¡Feliz Año Nuevo! 🥂🌟",
+                esHomenaje: false
+            },
+            "madeleine": {
+                rama: "Familia Carrión Sanchez",
+                titulo: "✨ ¡Feliz 2027! ✨",
+                nombreDisplay: "Madeleine Carrión",
+                ubicacion: "📍 Piñas - Ecuador",
+                texto: "Querida Madeleine, sobrina especial de la tía <strong>Elva Astudillo</strong> y madre ejemplar de tus 2 hijos. Que este <strong>2027</strong> en Piñas llegue cargado de salud, tranquilidad, sueños cumplidos y momentos inolvidables junto a los tuyos. ¡A brillar este nuevo año! 🥂💖",
+                esHomenaje: false
+            },
+            "made": {
+                rama: "Familia Carrión Sanchez",
+                titulo: "✨ ¡Feliz 2027! ✨",
+                nombreDisplay: "Madeleine Carrión",
+                ubicacion: "📍 Piñas - Ecuador",
+                texto: "Querida Madeleine, sobrina especial de la tía <strong>Elva Astudillo</strong> y madre ejemplar de tus 2 hijos. Que este <strong>2027</strong> en Piñas llegue cargado de salud, tranquilidad, sueños cumplidos y momentos inolvidables junto a los tuyos. ¡A brillar este nuevo año! 🥂💖",
+                esHomenaje: false
+            }
+        };
+
+        const mensajesGenerales = [
+            "La <strong>Familia Carrión Astudillo</strong> te desea un maravilloso <strong>2027</strong> lleno de salud, metas cumplidas, prosperidad y momentos inolvidables junto a las personas que más quieres. ¡Feliz Año Nuevo! ✨🥂",
+            "Desde Palosolo para el mundo, toda la <strong>Familia Carrión Astudillo</strong> te envía un abrazo gigante y te desea un <strong>2027</strong> repleto de nuevas oportunidades, alegría y bendiciones. ¡A por un gran año! 🌟🎉"
+        ];
+
+        function limpiarTexto(texto) {
+            return texto
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .trim();
+        }
+
+        function buscarFamiliar() {
+            const inputOriginal = document.getElementById('nombreInput').value.trim();
+            
+            if (inputOriginal === "") {
+                alert("Por favor, escribe tu nombre primero 😊");
+                return;
+            }
+
+            const textoLimpio = limpiarTexto(inputOriginal);
+
+            if (textoLimpio === "santiago") {
+                mostrarSelectorDuplicado([
+                    { label: "Santiago (Familia Carrión - Piñas)", key: "santiago Loayza" },
+                    { label: "Santiago Togra (Familia Togra Carrión - Cuenca)", key: "santiago togra" }
+                ]);
+                return;
+            }
+
+            if (textoLimpio === "rosa") {
+                mostrarSelectorDuplicado([
+                    { label: "Rosa Carrión (En nuestra memoria)", key: "rosa" },
+                    { label: "Rosa Lia Carrión (Familia Togra Carrión - Cuenca)", key: "rosa lia" }
+                ]);
+                return;
+            }
+
+            if (familiaDB[textoLimpio]) {
+                renderizarPostal(familiaDB[textoLimpio]);
+                return;
+            }
+
+            const primerNombre = textoLimpio.split(" ")[0];
+            if (familiaDB[primerNombre]) {
+                renderizarPostal(familiaDB[primerNombre]);
+                return;
+            }
+
+            const nombreFormateado = inputOriginal
+                .split(" ")
+                .map(p => p.charAt(0).toUpperCase() + p.slice(1).toLowerCase())
+                .join(" ");
+
+            const indice = primerNombre.length % mensajesGenerales.length;
+            renderizarPostal({
+                rama: "Familia Carrión Astudillo",
+                titulo: "✨ ¡Feliz 2027! ✨",
+                nombreDisplay: nombreFormateado,
+                ubicacion: "🌍 Unidos en familia",
+                texto: mensajesGenerales[indice],
+                esHomenaje: false
+            });
+        }
+
+        function mostrarSelectorDuplicado(opciones) {
+            const contenedorBotones = document.getElementById('botonesDuplicados');
+            contenedorBotones.innerHTML = "";
+
+            opciones.forEach(op => {
+                const btn = document.createElement("button");
+                btn.textContent = op.label;
+                btn.style.display = "block";
+                btn.style.width = "100%";
+                btn.style.margin = "10px 0";
+                btn.onclick = () => {
+                    document.getElementById('selectorDuplicado').style.display = 'none';
+                    renderizarPostal(familiaDB[op.key]);
+                };
+                contenedorBotones.appendChild(btn);
+            });
+
+            document.getElementById('formulario').style.display = 'none';
+            document.getElementById('selectorDuplicado').style.display = 'block';
+        }
+
+        function renderizarPostal(datos) {
+            document.getElementById('ramaPostal').textContent = datos.rama;
+            document.getElementById('encabezadoPostal').textContent = datos.titulo;
+            document.getElementById('nombreMostrado').textContent = datos.nombreDisplay;
+            document.getElementById('ubicacionMostrada').textContent = datos.ubicacion;
+            document.getElementById('mensajeMotivador').innerHTML = datos.texto;
+
+            document.getElementById('formulario').style.display = 'none';
+            document.getElementById('selectorDuplicado').style.display = 'none';
+            document.getElementById('postal').style.display = 'block';
+
+            if (!datos.esHomenaje) {
+                lanzarFuegosArtificiales();
+            }
+             if (!datos.esHomenaje) {
+                lanzarFuegosArtificiales();
+                sonidoFuegosArtificiales(datos.nombreDisplay);
+            }
+        }
+
+         function lanzarFuegosArtificiales() {
+            const canvas = document.getElementById('fuegosCanvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            let particulas = [];
+            const colores = ['#d4af37', '#f3d06b', '#ffffff', '#ff5252', '#ffd700'];
+
+            function crearExplosion(x, y) {
+                for (let i = 0; i < 45; i++) {
+                    const angulo = (Math.PI * 2 * i) / 45;
+                    // Velocidad inicial más baja para que se abra despacio
+                    const velocidad = Math.random() * 2.2 + 0.8; 
+                    particulas.push({
+                        x: x,
+                        y: y,
+                        vx: Math.cos(angulo) * velocidad,
+                        vy: Math.sin(angulo) * velocidad,
+                        alfa: 1,
+                        color: colores[Math.floor(Math.random() * colores.length)],
+                        radio: Math.random() * 2.5 + 1.2
+                    });
+                }
+            }
+
+            // Explosiones más espaciadas en el tiempo (a lo largo de 4 segundos)
+            crearExplosion(canvas.width * 0.3, canvas.height * 0.25);
+            setTimeout(() => crearExplosion(canvas.width * 0.7, canvas.height * 0.2), 900);
+            setTimeout(() => crearExplosion(canvas.width * 0.5, canvas.height * 0.15), 1800);
+            setTimeout(() => crearExplosion(canvas.width * 0.25, canvas.height * 0.3), 2700);
+            setTimeout(() => crearExplosion(canvas.width * 0.75, canvas.height * 0.25), 3600);
+
+            function animar() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particulas.forEach((p, index) => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vx *= 0.985; // Fricción en el aire para frenar suavemente
+                    p.vy *= 0.985;
+                    p.vy += 0.02;  // Gravedad muy ligera (caen flotando)
+                    p.alfa -= 0.008; // Se desvanecen el doble de lento
+
+                    if (p.alfa <= 0) {
+                        particulas.splice(index, 1);
+                    } else {
+                        ctx.globalAlpha = p.alfa;
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.radio, 0, Math.PI * 2);
+                        ctx.fillStyle = p.color;
+                        ctx.fill();
+                    }
+                });
+
+                if (particulas.length > 0) {
+                    requestAnimationFrame(animar);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+            animar();
+        }
+       function sonidoFuegosArtificiales(nombreFamiliar) {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContext) return;
+            const audioCtx = new AudioContext();
+
+            // 1. ESTALLIDOS DE PÓLVORA ("BOOM")
+            function estallido(retraso) {
+                setTimeout(() => {
+                    const duracion = 0.8;
+                    const bufferSize = audioCtx.sampleRate * duracion;
+                    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                    const data = buffer.getChannelData(0);
+
+                    for (let i = 0; i < bufferSize; i++) {
+                        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.18));
+                    }
+
+                    const ruido = audioCtx.createBufferSource();
+                    ruido.buffer = buffer;
+
+                    const filtro = audioCtx.createBiquadFilter();
+                    filtro.type = 'lowpass';
+                    filtro.frequency.setValueAtTime(550, audioCtx.currentTime);
+                    filtro.frequency.exponentialRampToValueAtTime(80, audioCtx.currentTime + duracion);
+
+                    const ganancia = audioCtx.createGain();
+                    ganancia.gain.setValueAtTime(0.45, audioCtx.currentTime);
+                    ganancia.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duracion);
+
+                    ruido.connect(filtro);
+                    filtro.connect(ganancia);
+                    ganancia.connect(audioCtx.destination);
+                    ruido.start();
+                }, retraso);
+            }
+
+            // 2. VOZ FESTIVA ("¡FELIZ 2027!")
+            function decirFelizAnio(retrasoVoz) {
+                setTimeout(() => {
+                    if ('speechSynthesis' in window) {
+                        // Cancelar cualquier voz anterior por si pulsaron rápido
+                        window.speechSynthesis.cancel();
+
+                        // Extraer solo el primer nombre para que suene más cercano
+                        const primerNombre = nombreFamiliar.split(" ")[0];
+                        const mensaje = new SpeechSynthesisUtterance(`¡Feliz 2027, ${primerNombre}!`);
+                        
+                        mensaje.lang = 'es-ES';
+                        mensaje.rate = 0.95;  // Velocidad natural y clara
+                        mensaje.pitch = 1.15; // Tono un poco más alegre y festivo
+                        mensaje.volume = 1;
+
+                        window.speechSynthesis.speak(mensaje);
+                    }
+                }, retrasoVoz);
+            }
+
+            // Ejecutar los 5 estallidos
+            estallido(0);
+            estallido(900);
+            estallido(1800);
+            estallido(2700);
+            estallido(3600);
+
+            // Decir "¡Feliz 2027, [Nombre]!" justo tras el último boom
+            decirFelizAnio(4200);
+        }
+        function reiniciar() {
+            document.getElementById('nombreInput').value = "";
+            document.getElementById('postal').style.display = 'none';
+            document.getElementById('selectorDuplicado').style.display = 'none';
+            document.getElementById('formulario').style.display = 'block';
+        }
+
+        document.getElementById('nombreInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                buscarFamiliar();
+            }
+        });
+    </script>
+</body>
+</html>
