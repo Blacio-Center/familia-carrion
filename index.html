@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
     <title>¡Feliz Año Nuevo 2027 - Familia Carrión Astudillo!</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
     <style>
@@ -53,13 +56,13 @@
         }
 
         h1 {
-            font-family: 'Cinzel', serif;
+            font-family: Georgia, "Times New Roman", serif;
             color: #f3d06b;
-            font-size: 2rem;
-            margin-bottom: 10px;
-            letter-spacing: 2px;
+            font-size: clamp(1.45rem, 6.2vw, 2rem);
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+            line-height: 1.3;
         }
-
         p {
             font-size: 1rem;
             line-height: 1.65;
@@ -182,8 +185,8 @@
 
     <!-- Pantalla 1: Buscador -->
     <div class="container" id="formulario">
-        <h1>✨Familia✨      Carrión Astudillo</h1>
-        <p><strong>"De Palosolo para el mundo 🌍"</strong><br>Escribe tu nombre para descubrir tu postal de Año Nuevo.</p>
+        <h1>✨ Familia ✨<br><span style="white-space: nowrap;">Carrión Astudillo</span></h1>
+        <p><strong>"De Palosolo para el mundo 🌍"</strong><br>Pon tu nombre para descubrir tu postal de Año Nuevo.</p>
         <input type="text" id="nombreInput" placeholder="Ej: Juan, Marcia, Elva, Carla..." autocomplete="off">
         <br>
         <button onclick="buscarFamiliar()">Abrir mi postal</button>
@@ -236,7 +239,7 @@
                 titulo: "✨ ¡Feliz 2027! ✨",
                 nombreDisplay: "María Carrión",
                 ubicacion: "📍 Machala - Ecuador",
-                texto: "Querida María, como la primera hija de <strong>Abraham y Elva</strong> siempre has sido ejemplo de fortaleza y cariño. Qué orgullo ver la hermosa familia que has formado con tus hijos <strong>Marcia, César y Yoselin</strong>, tus nietos <strong>Melani, Carla, Eli, Katerine y Liam</strong>, y tu bisnieto <strong>Ander</strong>. Que este <strong>2027</strong> te llene de salud y alegrías en Machala. ¡Feliz Año! 🥂💛",
+                texto: "Querida María, como la primera hija de <strong>Abraham y Elva</strong> siempre has sido ejemplo de fortaleza y cariño. Qué orgullo ver la hermosa familia que has formado con tu esposo fallecido, con tus hijos <strong>Marcia, César y Yoselin</strong>, tus nietos <strong>Melani, Carla, Eli, Katerine y Liam</strong>, y tu bisnieto <strong>Ander</strong>. Que este <strong>2027</strong> te llene de salud y alegrías en Machala. ¡Feliz Año! 🥂💛",
                 esHomenaje: false
             },
             "marcia": {
@@ -276,7 +279,7 @@
                 titulo: "✨ ¡Feliz 2027! ✨",
                 nombreDisplay: "César Valle",
                 ubicacion: "📍 Machala - Ecuador",
-                texto: "Querido César, hijo de nuestra querida <strong>María</strong> y padre orgulloso de <strong>Katerine y Liam</strong> (y ya todo un abuelo joven gracias a <strong>Ander</strong>). Que este <strong>2027</strong> te traiga prosperidad, salud y grandes momentos en Machala junto a los tuyos. ¡A por todas! 🥂🚀",
+                texto: "Querido César, hijo de nuestra querida <strong>María</strong> y padre orgulloso de <strong>Katerine y Liam</strong> (y ya todo un abuelo joven gracias a <strong>Ander</strong>). Que este <strong>2027</strong> te traiga prosperidad, salud y grandes momentos en Machala junto a tu esposa y familiares. ¡A por todas! 🥂🚀",
                 esHomenaje: false
             },
             "katerine": {
@@ -318,7 +321,7 @@
                 titulo: "✨ ¡Feliz 2027! ✨",
                 nombreDisplay: "William Carrión",
                 ubicacion: "📍 Palosolo - Ecuador",
-                texto: "Querido William, segundo hijo de <strong>Abraham y Elva</strong>. Toda la familia te agradece de corazón por estar ahí cuidando, protegiendo y acompañando cada día a nuestra querida <strong>Elva</strong>. Qué bendición ver además la hermosa familia que has formado con tus hijos <strong>Yuli y Adrián</strong> y tus nietos <strong>Sebastián, Santiago</strong> y el nuevo nieto que viene en camino. ¡Que este <strong>2027</strong> te devuelva multiplicado todo ese amor con mucha salud y alegría! 🥂🌟",
+                texto: "Querido William, segundo hijo de <strong>Abraham y Elva</strong>. Toda la familia te agradece de corazón por estar ahí con ayuda de tu pareja <strong>Lucia</strong> cuidando, protegiendo y acompañando cada día a nuestra querida <strong>Elva</strong>. Qué bendición ver además la hermosa familia que has formado con tus hijos <strong>Yuli y Adrián</strong> y tus nietos <strong>Sebastián, Santiago</strong> y el nuevo nieto que viene en camino. ¡Que este <strong>2027</strong> te devuelva multiplicado todo ese amor con mucha salud y alegría! 🥂🌟",
                 esHomenaje: false
             },
             "yuli": {
@@ -326,7 +329,7 @@
                 titulo: "✨ ¡Feliz 2027! ✨",
                 nombreDisplay: "Yuli Carrión",
                 ubicacion: "📍 Piñas - Ecuador",
-                texto: "Querida Yuli, hija de nuestro querido <strong>William</strong> y madre dedicada de <strong>Sebastián, Santiago</strong> y esa nueva vida que ya viene en camino. Este <strong>2027</strong> será doblemente especial en Piñas recibiendo a tu tercer bebé. ¡Te deseamos un año lleno de salud, paz y bendiciones! 🥂👶💖",
+                texto: "Querida Yuli, hija de nuestro querido <strong>William</strong> y madre dedicada de <strong>Sebastián, Santiago</strong> y esa nueva vida que ya viene en camino, junto a tu esposo. Este <strong>2027</strong> será doblemente especial en Piñas recibiendo a tu tercer bebé. ¡Te deseamos un año lleno de salud, paz y bendiciones! 🥂👶💖",
                 esHomenaje: false
             },
             "adrian": {
@@ -360,7 +363,7 @@
                 titulo: "🕊️ Siempre en nuestro corazón 🕊️",
                 nombreDisplay: "Rosa Carrión",
                 ubicacion: "📍 En el cielo, junto a Abraham",
-                texto: "Querida Rosa, tercera hija de <strong>Abraham y Elva</strong>, tu luz sigue iluminando cada paso de tus hijos <strong>Roberto, Juan y Ricky</strong> y de tus nietos <strong>Lena, Daniela, Gabriel y Martina</strong>. Al empezar este <strong>2027</strong> brindamos mirando al cielo agradecidos por tu amor eterno. Nunca te olvidamos. ✨🤍",
+                texto: "Querida Rosa, tercera hija de <strong>Abraham y Elva</strong>, tu luz sigue iluminando cada paso de tus hijos <strong>Roberto, Juan y Ricky</strong> y de tus nietos <strong>Lena, Daniela, Gabriel y Martina</strong>. Al empezar este <strong>2027</strong> brindamos mirando al cielo que estas junto a Goberth por un amor eterno. Nunca te olvidamos. ✨🤍",
                 esHomenaje: true
             },
             "roberto": {
@@ -376,7 +379,7 @@
                 titulo: "✨ ¡Feliz 2027! ✨",
                 nombreDisplay: "Juan Blacio",
                 ubicacion: "📍 Tiwinza - Ecuador",
-                texto: "Querido Juan, al empezar este <strong>2027</strong> en Tiwinza queremos recordarte, el amor y los valores que tu mamá <strong>Rosa</strong> sembró en tu corazón, desde el cielo y el cariño de tu abuela <strong>Elva</strong>, brillan hoy en la hermosa familia que formas junto a <strong>Lena, Daniela y Gabriel</strong>. ¡Que este nuevo año les traiga salud, unión y muchas alegrías juntos! 🥂🌟",
+                texto: "Querido Juan, al empezar este <strong>2027</strong> en Tiwinza junto a tu esposa Yadira,queremos recordarte, el amor y los valores que tu mamá <strong>Rosa</strong> sembró en tu corazón, desde el cielo y el cariño de tu abuela <strong>Elva</strong>, brillan hoy en la hermosa familia que formas junto a <strong>Lena, Daniela y Gabriel</strong>. ¡Que este nuevo año les traiga salud, unión y muchas alegrías juntos! 🥂🌟",
                 esHomenaje: false
             },
             "lena": {
@@ -408,7 +411,7 @@
                 titulo: "✨ ¡Feliz 2027! ✨",
                 nombreDisplay: "Ricky Blacio",
                 ubicacion: "📍 Gualaquiza - Ecuador",
-                texto: "Querido Ricky, qué hermoso ver cómo sigues adelante en Gualaquiza junto a tu princesa <strong>Martina</strong>, llevando siempre el amor y la luz de tu mama <strong>Rosa</strong> desde el cielo. Que este <strong>2027</strong> sea un año de grandes logros, bienestar y felicidad para los dos. ¡Feliz Año! 🥂💛",
+                texto: "Querido Ricky, qué hermoso ver cómo sigues adelante en Gualaquiza junto a tu esposa Alejandra y tu princesa <strong>Martina</strong>, llevando siempre el amor y la luz de tu mama <strong>Rosa</strong> desde el cielo. Que este <strong>2027</strong> sea un año de grandes logros, bienestar y felicidad para los dos. ¡Feliz Año! 🥂💛",
                 esHomenaje: false
             },
             "martina": {
@@ -434,7 +437,7 @@
                 titulo: "✨ ¡Feliz 2027! ✨",
                 nombreDisplay: "Alexander Herrera",
                 ubicacion: "📍 São Paulo - Brasil",
-                texto: "Querido Alexander, desde São Paulo hasta Madrid y Palosolo, el amor de tu mamá <strong>Lucy</strong>, de tu hermano <strong>Anderson</strong> y de tu nueva sobrina <strong>Clhoe</strong> siempre te acompaña. Que este <strong>2027</strong> en Brasil sea un año de grandes éxitos, salud y prosperidad. ¡Feliz Año Nuevo! 🥂🌟",
+                texto: "Querido Alexander, desde São Paulo hasta Madrid y Palosolo, el amor de tu mamá <strong>Lucy</strong>, de tu hermano <strong>Anderson</strong> y de tu nueva sobrina <strong>Clhoe</strong> siempre te acompaña. Que este <strong>2027</strong> en Brasil junto a tu Mujersea un año de grandes éxitos, salud y prosperidad. ¡Feliz Año Nuevo! 🥂🌟",
                 esHomenaje: false
             },
             "anderson": {
@@ -442,7 +445,7 @@
                 titulo: "✨ ¡Feliz 2027! ✨",
                 nombreDisplay: "Anderson Herrera",
                 ubicacion: "📍 Madrid - España",
-                texto: "Querido Anderson, qué manera tan maravillosa de recibir el <strong>2027</strong> en Madrid estrenándote como papá de la pequeña <strong>Clhoe</strong>, rodeado del amor de tu mamá <strong>Lucy</strong> y el cariño de tu hermano <strong>Alexander</strong>. ¡Que este nuevo año bendiga tu hogar con salud y felicidad! 🥂👶✨",
+                texto: "Querido Anderson, qué manera tan maravillosa de recibir el <strong>2027</strong> en Madrid estrenándote como papá de la pequeña <strong>Clhoe</strong>, rodeado del amor de tu mamá <strong>Lucy</strong>, de tu papa <strong>Fray</strong>, de tu esposa  <strong>Maria</strong>  y el cariño de tu hermano <strong>Alexander</strong>. ¡Que este nuevo año bendiga tu hogar con salud y felicidad! 🥂👶✨",
                 esHomenaje: false
             },
             "clhoe": {
@@ -450,15 +453,23 @@
                 titulo: "👶 ¡Bienvenida al 2027! 👶",
                 nombreDisplay: "Clhoe Herrera",
                 ubicacion: "📍 Madrid - España",
-                texto: "Pequeña Clhoe, con apenas unos días de nacida ya eres el regalo más hermoso de este fin de año para tu papá <strong>Anderson</strong>, tu abuela <strong>Lucy</strong>, tu tío <strong>Alexander</strong> y tu bisabuela <strong>Elva</strong>. Que tu primer año nuevo en Madrid esté lleno de salud, paz y todo el amor de esta gran familia. 🌟🍼💖",
+                texto: "Pequeña Clhoe, con apenas unos días de nacida ya eres el regalo más hermoso de este fin de año para tu papá <strong>Anderson</strong>, tu mama <strong>Maria</strong>, tu abuelo <strong>Fray</strong>, tu abuela <strong>Lucy</strong>, tu tío <strong>Alexander</strong> y tu bisabuela <strong>Elva</strong>. Que tu primer año nuevo en Madrid esté lleno de salud, paz y todo el amor de esta gran familia. 🌟🍼💖",
                 esHomenaje: false
             },
             "chloe": {
+               rama: "Familia Herrera Carrión",
+                titulo: "👶 ¡Bienvenida al 2027! 👶",
+                nombreDisplay: "Clhoe Herrera",
+                ubicacion: "📍 Madrid - España",
+                texto: "Pequeña Clhoe, con apenas unos días de nacida ya eres el regalo más hermoso de este fin de año para tu papá <strong>Anderson</strong>, tu mama <strong>Maria</strong>, tu abuelo <strong>Fray</strong>, tu abuela <strong>Lucy</strong>, tu tío <strong>Alexander</strong> y tu bisabuela <strong>Elva</strong>. Que tu primer año nuevo en Madrid esté lleno de salud, paz y todo el amor de esta gran familia. 🌟🍼💖",
+                esHomenaje: false
+            },
+            "cloe": {
                 rama: "Familia Herrera Carrión",
                 titulo: "👶 ¡Bienvenida al 2027! 👶",
                 nombreDisplay: "Clhoe Herrera",
                 ubicacion: "📍 Madrid - España",
-                texto: "Pequeña Clhoe, con apenas unos días de nacida ya eres el regalo más hermoso de este fin de año para tu papá <strong>Anderson</strong>, tu abuela <strong>Lucy</strong>, tu tío <strong>Alexander</strong> y tu bisabuela <strong>Elva</strong>. Que tu primer año nuevo en Madrid esté lleno de salud, paz y todo el amor de esta gran familia. 🌟🍼💖",
+                texto: "Pequeña Clhoe, con apenas unos días de nacida ya eres el regalo más hermoso de este fin de año para tu papá <strong>Anderson</strong>, tu mama <strong>Maria</strong>, tu abuelo <strong>Fray</strong>, tu abuela <strong>Lucy</strong>, tu tío <strong>Alexander</strong> y tu bisabuela <strong>Elva</strong>. Que tu primer año nuevo en Madrid esté lleno de salud, paz y todo el amor de esta gran familia. 🌟🍼💖",
                 esHomenaje: false
             },
 
@@ -476,7 +487,7 @@
                 titulo: "✨ ¡Feliz 2027! ✨",
                 nombreDisplay: "Jenifer Carrión",
                 ubicacion: "📍 Piñas - Ecuador",
-                texto: "Querida Jenifer, desde Piñas hasta Guadalajara llega todo el orgullo de tu papá <strong>José</strong> y de tus hermanos <strong>Joel e Irene</strong> por la hermosa mamá que eres para <strong>Iriel</strong>. Que este <strong>2027</strong> les regale salud, prosperidad y momentos inolvidables juntas. ¡Feliz Año! 🥂💛",
+                texto: "Querida Jenifer, desde Piñas hasta Guadalajara llega todo el orgullo de tu papá <strong>José</strong> y de tus hermanos <strong>Joel e Irene</strong> por la hermosa mamá que eres para <strong>Iriel</strong>. Que este <strong>2027</strong> les regale salud, prosperidad y momentos inolvidables Junto a tu pareja. ¡Feliz Año! 🥂💛",
                 esHomenaje: false
             },
             "iriel": {
@@ -510,7 +521,7 @@
                 titulo: "✨ ¡Feliz 2027! ✨",
                 nombreDisplay: "RosaLia Carrión",
                 ubicacion: "📍 Cuenca - Ecuador",
-                texto: "Querida RosaLia, sexta hija de <strong>Abraham y Elva</strong>, llevando con orgullo el nombre y la alegría de la familia en Cuenca junto a tus hijos <strong>Daniel y Santiago</strong>. Que este <strong>2027</strong> bendiga tu hogar con salud, paz y muchos éxitos compartidos. ¡Feliz Año Nuevo! 🥂🌟",
+                texto: "Querida RosaLia, sexta hija de <strong>Abraham y Elva</strong>, llevando con orgullo el nombre y la alegría de la familia en Cuenca junto a tu esposo <strong>Byron</strong> y tus hijos <strong>Daniel y Santiago</strong>. Que este <strong>2027</strong> bendiga tu hogar con salud, paz y muchos éxitos compartidos. ¡Feliz Año Nuevo! 🥂🌟",
                 esHomenaje: false
             },
             "lia": {
@@ -518,7 +529,7 @@
                 titulo: "✨ ¡Feliz 2027! ✨",
                 nombreDisplay: "Rosa Lia Carrión",
                 ubicacion: "📍 Cuenca - Ecuador",
-                texto: "Querida RosaLia, sexta hija de <strong>Abraham y Elva</strong>, llevando con orgullo el nombre y la alegría de la familia en Cuenca junto a tus hijos <strong>Daniel y Santiago</strong>. Que este <strong>2027</strong> bendiga tu hogar con salud, paz y muchos éxitos compartidos. ¡Feliz Año Nuevo! 🥂🌟",
+                texto: "Querida RosaLia, sexta hija de <strong>Abraham y Elva</strong>, llevando con orgullo el nombre y la alegría de la familia en Cuenca junto a tu esposo <strong>Byron</strong> y tus hijos <strong>Daniel y Santiago</strong>. Que este <strong>2027</strong> bendiga tu hogar con salud, paz y muchos éxitos compartidos. ¡Feliz Año Nuevo! 🥂🌟",
                 esHomenaje: false
             },
             "daniel": {
@@ -544,7 +555,7 @@
                 titulo: "✨ ¡Feliz 2027! ✨",
                 nombreDisplay: "Jefferson Carrión",
                 ubicacion: "📍 Piñas - Ecuador",
-                texto: "Querido Jefferson, sobrino querido de <strong>Elva Astudillo</strong> y orgullo de toda la familia. Qué bendición verte disfrutar en Piñas junto a tus 2 hijos. Que este <strong>2027</strong> bendiga tu hogar con salud, abundancia y muchas alegrías compartidas. ¡Feliz Año Nuevo! 🥂🌟",
+                texto: "Querido Jefferson, sobrino querido de <strong>Elva Astudillo</strong> y orgullo de toda la familia. Qué bendición verte disfrutar en Piñas junto a tus 2 hijos, tu esposa, tu hermana <strong>Madeleine</strong> y tus padres <strong>Grey y Fulvio</strong>. Que este <strong>2027</strong> bendiga tu hogar con salud, abundancia y muchas alegrías compartidas. ¡Feliz Año Nuevo! 🥂🌟",
                 esHomenaje: false
             },
             "madeleine": {
@@ -552,7 +563,7 @@
                 titulo: "✨ ¡Feliz 2027! ✨",
                 nombreDisplay: "Madeleine Carrión",
                 ubicacion: "📍 Piñas - Ecuador",
-                texto: "Querida Madeleine, sobrina especial de la tía <strong>Elva Astudillo</strong> y madre ejemplar de tus 2 hijos. Que este <strong>2027</strong> en Piñas llegue cargado de salud, tranquilidad, sueños cumplidos y momentos inolvidables junto a los tuyos. ¡A brillar este nuevo año! 🥂💖",
+                texto: "Querida Madeleine, sobrina especial de la tía <strong>Elva Astudillo</strong> y madre ejemplar de tus 2 hijos. Que este <strong>2027</strong> en Piñas llegue cargado de salud, tranquilidad, sueños cumplidos y momentos inolvidables junto a tu hermano <strong>Jefferson</strong> y tus padres <strong>Grey y Fulvio</strong>. ¡A brillar este nuevo año! 🥂💖",
                 esHomenaje: false
             },
             "made": {
@@ -560,16 +571,16 @@
                 titulo: "✨ ¡Feliz 2027! ✨",
                 nombreDisplay: "Madeleine Carrión",
                 ubicacion: "📍 Piñas - Ecuador",
-                texto: "Querida Madeleine, sobrina especial de la tía <strong>Elva Astudillo</strong> y madre ejemplar de tus 2 hijos. Que este <strong>2027</strong> en Piñas llegue cargado de salud, tranquilidad, sueños cumplidos y momentos inolvidables junto a los tuyos. ¡A brillar este nuevo año! 🥂💖",
+                texto: "Querida Madeleine, sobrina especial de la tía <strong>Elva Astudillo</strong> y madre ejemplar de tus 2 hijos. Que este <strong>2027</strong> en Piñas llegue cargado de salud, tranquilidad, sueños cumplidos y momentos inolvidables junto a tu hermano <strong>Jefferson</strong> y tus padres <strong>Grey y Fulvio</strong>. ¡A brillar este nuevo año! 🥂💖",
                 esHomenaje: false
             }
         };
 
         const mensajesGenerales = [
             "La <strong>Familia Carrión Astudillo</strong> te desea un maravilloso <strong>2027</strong> lleno de salud, metas cumplidas, prosperidad y momentos inolvidables junto a las personas que más quieres. ¡Feliz Año Nuevo! ✨🥂",
-            "Desde Palosolo para el mundo, toda la <strong>Familia Carrión Astudillo</strong> te envía un abrazo gigante y te desea un <strong>2027</strong> repleto de nuevas oportunidades, alegría y bendiciones. ¡A por un gran año! 🌟🎉"
+            "Desde Palosolo para el mundo, toda la <strong>Familia Carrión Astudillo</strong> te envía un abrazo gigante y te desea un <strong>2027</strong> repleto de nuevas oportunidades, alegría y bendiciones. ¡A por un gran año! 🌟🎉",
+            "Brindamos contigo por este nuevo comienzo. La <strong>Familia Carrión Astudillo</strong> te desea un <strong>2027</strong> lleno de paz, buenos momentos, fuerza para alcanzar tus sueños y motivos diarios para sonreír. ¡Feliz Año Nuevo! 🥂💫"
         ];
-
         function limpiarTexto(texto) {
             return texto
                 .toLowerCase()
